@@ -1,0 +1,95 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "checkpoint-optimizer"
+version = "0.2.0"
+description = "Formally optimal, adaptive checkpoint scheduling for large-scale ML training"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+authors = [{ name = "checkpoint-optimizer contributors" }]
+keywords = ["machine-learning", "deep-learning", "checkpointing", "fault-tolerance", "distributed-training"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "prometheus-client>=0.19",
+    "psutil>=5.9",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+aws = ["boto3>=1.34"]
+gcp = ["google-cloud-monitoring>=2.19", "google-cloud-storage>=2.14"]
+azure = ["azure-monitor-query>=1.3", "azure-storage-blob>=12.19", "azure-identity>=1.15"]
+dcgm = ["pydcgm>=3.2"]
+torch = ["torch>=2.0"]
+lightning = ["torch>=2.0", "lightning>=2.0"]
+hf = ["torch>=2.0", "transformers>=4.36"]
+deepspeed = ["torch>=2.0", "deepspeed>=0.13"]
+jax = ["jax>=0.4.1", "orbax-checkpoint>=0.4"]
+all = [
+    "checkpoint-optimizer[aws,gcp,azure,torch,lightning,hf,deepspeed]",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "pytest-asyncio>=0.23",
+    "black>=23.0",
+    "ruff>=0.1",
+    "mypy>=1.7",
+    "types-requests>=2.31",
+    "torch>=2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/checkpoint-optimizer/checkpoint-optimizer"
+Documentation = "https://checkpoint-optimizer.readthedocs.io"
+Repository = "https://github.com/checkpoint-optimizer/checkpoint-optimizer"
+Issues = "https://github.com/checkpoint-optimizer/checkpoint-optimizer/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["checkpoint_optimizer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+markers = [
+    "gpu: requires at least one NVIDIA GPU",
+    "slow: long-running tests",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+# scheduler.py uses I/C/I_star to mirror the Daly formula notation in its
+# module docstring -- renaming would just make it harder to cross-reference.
+[tool.ruff.lint.per-file-ignores]
+"checkpoint_optimizer/scheduler.py" = ["N806", "E741"]
+"tests/simulation/test_failure_scenarios.py" = ["N803", "N806"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
