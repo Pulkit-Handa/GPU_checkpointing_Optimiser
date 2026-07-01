@@ -30,7 +30,7 @@ checkpoint_optimizer/
 
 ## v0.2.0
 
-Hardening pass — a threading race in the cost model, unbounded growth in a
+Hardening pass - a threading race in the cost model, unbounded growth in a
 couple of places (posterior alpha/beta, the waste tracker's record list),
 dangling I/O-measurement threads on shutdown, and a broken `build-backend`
 in `pyproject.toml` that made `pip install -e .` fail outright. Full list
@@ -85,4 +85,4 @@ pytest tests/ -v -m "not gpu"     # skip tests requiring real hardware
 
 ## License
 
-Apache-2.0
+MIT 
